@@ -70,6 +70,7 @@ function EditableTime({
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
@@ -80,6 +81,27 @@ import { ID_VARIANTS_MAP, CLASS_VARIANTS_MAP, TEXT_VARIANTS_MAP } from "@/dynami
 import { AddToCartModal } from "../food/AddToCartModal";
 import type { CartItem } from "@/store/cart-store";
 import type { MenuItem } from "@/data/restaurants";
+
+/** Line items for ADDRESS_ADDED: includes menu size and preference text for validators. */
+function mapCartItemsForAddressAdded(items: CartItem[]) {
+  return items.map((item) => {
+    const optionsPart = item.selectedOptions?.filter(Boolean).join(", ") ?? "";
+    const prefPart = item.preferences?.trim() ?? "";
+    const preferences =
+      [prefPart, optionsPart ? `Options: ${optionsPart}` : ""]
+        .filter(Boolean)
+        .join(" · ") || null;
+
+    return {
+      itemId: item.id,
+      name: item.name,
+      quantity: item.quantity,
+      price: item.price,
+      size: item.selectedSize?.name ?? null,
+      preferences,
+    };
+  });
+}
 
 export default function CartPage() {
   const { items, updateQuantity, removeFromCart, clearCart, getTotal, updateCartItem } =
@@ -555,6 +577,9 @@ export default function CartPage() {
                   <DialogContent className="max-w-md">
                     <DialogHeader>
                       <DialogTitle>Select a Delivery Address</DialogTitle>
+                      <DialogDescription className="sr-only">
+                        Choose a saved address or enter a custom delivery address.
+                      </DialogDescription>
                     </DialogHeader>
                     <div id="address-options" className="flex flex-col gap-2 mt-2">
                       {predefinedAddresses.map((addr) => (
@@ -565,7 +590,7 @@ export default function CartPage() {
                             setForm((f) => ({ ...f, address: addr }));
                             setIsAddressModalOpen(false);
                           }}
-                          className="border border-zinc-300 rounded-lg px-4 py-2 hover:bg-zinc-100 text-left"
+                          className="border-2 border-zinc-400 rounded-lg px-4 py-2 hover:bg-zinc-100 text-left"
                         >
                           {addr}
                         </button>
@@ -594,12 +619,7 @@ export default function CartPage() {
                                 mode: "delivery",
                                 restaurantId: restaurant?.id || "unknown",
                                 restaurantName: restaurant?.name || "Unknown Restaurant",
-                                items: items.map(item => ({
-                                  itemId: item.id,
-                                  name: item.name,
-                                  quantity: item.quantity,
-                                  price: item.price
-                                })),
+                                items: mapCartItemsForAddressAdded(items),
                                 cartTotal: getTotal()
                               });
                               setIsAddressModalOpen(false);
@@ -642,6 +662,9 @@ export default function CartPage() {
                   <DialogContent className="max-w-sm">
                     <DialogHeader>
                       <DialogTitle>Select Drop-off Preference</DialogTitle>
+                      <DialogDescription className="sr-only">
+                        Choose how the courier should deliver your order.
+                      </DialogDescription>
                     </DialogHeader>
                     <div id="dropoff-options" className="flex flex-col gap-3 mt-3">
                       {dropoffOptions.map((option) => (
@@ -668,7 +691,7 @@ export default function CartPage() {
                             });
                             setIsDropoffModalOpen(false);
                           }}
-                          className="border border-zinc-300 rounded-lg px-4 py-2 hover:bg-zinc-100 text-left"
+                          className="border-2 border-zinc-400 rounded-lg px-4 py-2 hover:bg-zinc-100 text-left"
                         >
                           {option}
                         </button>
@@ -725,6 +748,9 @@ export default function CartPage() {
                 <DialogContent className="max-w-md">
                   <DialogHeader>
                     <DialogTitle>Select a Pickup Address</DialogTitle>
+                    <DialogDescription className="sr-only">
+                      Choose a saved address or enter a custom pickup location.
+                    </DialogDescription>
                   </DialogHeader>
                   <div id="pickup-address-options" className="flex flex-col gap-2 mt-2">
                     {predefinedAddresses.map((addr) => (
@@ -735,7 +761,7 @@ export default function CartPage() {
                           setForm((f) => ({ ...f, address: addr }));
                           setIsPickupInfoModalOpen(false);
                         }}
-                        className="border border-zinc-300 rounded-lg px-4 py-2 hover:bg-zinc-100 text-left"
+                        className="border-2 border-zinc-400 rounded-lg px-4 py-2 hover:bg-zinc-100 text-left"
                       >
                         {addr}
                       </button>
@@ -764,12 +790,7 @@ export default function CartPage() {
                               mode: "pickup",
                               restaurantId: restaurant?.id || "unknown",
                               restaurantName: restaurant?.name || "Unknown Restaurant",
-                              items: items.map(item => ({
-                                itemId: item.id,
-                                name: item.name,
-                                quantity: item.quantity,
-                                price: item.price
-                              })),
+                              items: mapCartItemsForAddressAdded(items),
                               cartTotal: getTotal()
                               });
                               setIsPickupInfoModalOpen(false);
@@ -788,7 +809,7 @@ export default function CartPage() {
       </div>
       ))}
       {orderSuccess ? (
-        <div id="order-success-message" className="bg-green-50 border border-green-200 text-green-800 rounded-lg p-8 text-center text-xl font-semibold shadow">
+        <div id="order-success-message" className="bg-green-50 border-2 border-green-600 text-green-900 rounded-lg p-8 text-center text-xl font-semibold shadow-md">
           ✅ Order placed! Thank you for ordering 🙏
           <br />
           We'll deliver your meal soon.
@@ -991,6 +1012,9 @@ export default function CartPage() {
             <DialogContent className="max-w-sm">
               <DialogHeader>
                 <DialogTitle>Add contact number</DialogTitle>
+                <DialogDescription className="sr-only">
+                  Enter a phone number so the restaurant or courier can reach you about your order.
+                </DialogDescription>
               </DialogHeader>
               <Input
                 id="contact-number-modal-input"
