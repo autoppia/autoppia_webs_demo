@@ -1,12 +1,12 @@
 # Stage 0: prod deps only (no dev deps like biome)
-FROM node:20-alpine AS deps
+FROM node:24-alpine AS deps
 WORKDIR /app
 COPY web_10_autowork/package.json web_10_autowork/package-lock.json ./
 # Retry npm ci up to 3 times on network errors
 RUN set -e; for i in 1 2 3; do npm ci --omit=dev && exit 0 || echo "Attempt $i failed, retrying..."; sleep 5; done; exit 1
 
 # Stage 1: build with dev deps
-FROM node:20-alpine AS builder
+FROM node:24-alpine AS builder
 
 WORKDIR /app
 
@@ -57,7 +57,7 @@ RUN BASE_VERSION=$(node -p "require('./package.json').version") && \
 RUN npm run build
 
 # Stage 2: Create the lean production image
-FROM node:20-alpine AS runner
+FROM node:24-alpine AS runner
 
 WORKDIR /app
 ENV NODE_ENV=production
