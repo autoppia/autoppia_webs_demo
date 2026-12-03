@@ -15,10 +15,11 @@
   "dependencies": {
     "clsx": "^2.1.1",
     "lucide-react": "^0.475.0",
-    "next": "^15.5.8",
+    "next": "15.5.29",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "tailwind-merge": "^3.3.0"
+    "tailwind-merge": "^3.3.0",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
@@ -36,9 +37,15 @@
     "identity-obj-proxy": "^3.0.0",
     "jest": "^30.3.0",
     "jest-environment-jsdom": "^30.3.0",
-    "postcss": "^8.5.3",
+    "postcss": "^8.5.23",
     "tailwindcss": "^3.4.17",
     "ts-jest": "^29.4.6",
     "typescript": "^5.8.3"
+  },
+  "overrides": {
+    "sharp": "0.35.6",
+    "nanoid@^3": "^3.3.18",
+    "postcss@^8": "^8.5.23",
+    "source-map-js@^1": "^1.2.2"
   }
 }

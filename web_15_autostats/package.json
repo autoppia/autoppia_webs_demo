@@ -18,16 +18,17 @@
     "date-fns": "^2.29.3",
     "dayjs": "^1.11.13",
     "fast-check": "^3.15.0",
-    "js-cookie": "^3.0.5",
+    "js-cookie": "^3.0.7",
     "lightweight-charts": "^5.1.0",
     "lucide-react": "^0.475.0",
-    "next": "^15.5.14",
+    "next": "15.5.29",
     "react": "^18.3.1",
     "react-day-picker": "8.10.1",
     "react-dom": "^18.3.1",
     "recharts": "^2.10.3",
     "tailwind-merge": "^3.0.1",
-    "tailwindcss-animate": "^1.0.7"
+    "tailwindcss-animate": "^1.0.7",
+    "sharp": "0.35.6"
   },
   "devDependencies": {
     "@biomejs/biome": "1.9.4",
@@ -38,21 +39,26 @@
     "@types/react-dom": "^18.3.5",
     "eslint": "^9",
     "eslint-config-next": "15.5.14",
-    "postcss": "^8",
+    "postcss": "^8.5.23",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
   },
   "overrides": {
     "glob": ">=10.5.0",
-    "js-yaml": ">=4.1.1",
+    "js-yaml": "^4.3.2",
     "minimatch": ">=10.2.3",
     "@isaacs/brace-expansion": ">=5.0.1",
     "ajv": "^6.14.0",
     "@eslint/plugin-kit": ">=0.3.4",
     "handlebars": ">=4.7.9",
     "flatted": ">=3.4.2",
-    "brace-expansion": ">=5.0.5",
+    "brace-expansion": "^5.0.12",
     "picomatch": ">=4.0.4",
-    "yaml": ">=2.8.3"
+    "yaml": ">=2.8.3",
+    "sharp": "0.35.6",
+    "nanoid@^3": "^3.3.18",
+    "postcss@^8": "^8.5.23",
+    "source-map-js@^1": "^1.2.2",
+    "lodash": "^4.18.1"
   }
 }
